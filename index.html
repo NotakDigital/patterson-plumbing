@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patterson Plumbing Inc | Elite Master Plumbers Since 1985</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ===== VARIABLES ===== */
+        :root {
+            --primary: #0A2540;
+            --secondary: #00A3B0;
+            --accent: #FF6B35;
+            --gold: #D4AF37;
+            --platinum: #E5E4E2;
+            --light: #F8FAFC;
+            --dark: #0F172A;
+            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --shadow-heavy: 0 35px 60px -15px rgba(0, 0, 0, 0.3);
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            --gradient-gold: linear-gradient(135deg, #D4AF37 0%, #FFD700 100%);
+            --transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.8;
+            color: var(--dark);
+            background: #ffffff;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 80%, rgba(10, 37, 64, 0.03) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* ===== PRELOADER ===== */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 9999;
+            transition: opacity 0.8s, visibility 0.8s;
+        }
+
+        .loader {
+            width: 120px;
+            height: 120px;
+            border: 6px solid rgba(255, 255, 255, 0.3);
+            border-top: 6px solid var(--gold);
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite;
+            position: relative;
+        }
+
+        .loader::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 4px solid transparent;
+            border-top: 4px solid var(--accent);
+            border-radius: 50%;
+            animation: spin 2s linear infinite;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .logo-icon {
+            width: 65px;
+            height: 65px;
+            background: var(--gradient);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-gold);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .logo:hover .logo-icon {
+            transform: rotate(15deg);
+        }
+
+        .logo:hover .logo-icon::after {
+            opacity: 0.3;
+        }
+
+        .logo-text h1 {
+            font-size: 28px;
+            color: var(--primary);
+            margin-bottom: 5px;
+            position: relative;
+        }
+
+        .logo-text h1::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .logo-text span {
+            font-size: 12px;
+            color: var(--secondary);
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 16px;
+            position: relative;
+            padding: 10px 0;
+            transition: var(--transition);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--accent);
+            color: white;
+            padding: 18px 36px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        .nav-cta:hover {
+            background: #e55a2b;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: var(--primary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding: 200px 0 150px;
+            background: linear-gradient(135deg, rgba(10, 37, 64, 0.9) 0%, rgba(0, 163, 176, 0.9) 100%), url('https://images.unsplash.com/photo-1621967299229-c6e7085b9b73?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 30px;
+            line-height: 1.05;
+            animation: slideIn 1s ease-out;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+            position: relative;
+        }
+
+        .hero h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: rgba(212, 175, 55, 0.3);
+            z-index: -1;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 50px;
+            opacity: 0.9;
+            max-width: 700px;
+            animation: slideIn 1s ease-out 0.2s both;
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+            animation: slideIn 1s ease-out 0.4s both;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 20px 30px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .badge:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-5px);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 25px;
+            animation: slideIn 1s ease-out 0.6s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 22px 45px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 18px;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            gap: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: #e55a2b;
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(255, 107, 53, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+            transform: translateY(-5px);
+        }
+
+        .hero-floating {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* ===== FEATURES ===== */
+        .features {
+            background: var(--light);
+            position: relative;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 60px 50px;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-20px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-gold);
+        }
+
+        .feature-icon {
+            width: 90px;
+            height: 90px;
+            background: var(--gradient);
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            margin-bottom: 35px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-icon::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-gold);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon::after {
+            opacity: 0.3;
+        }
+
+        .feature-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .feature-card p {
+            color: #64748B;
+            margin-bottom: 25px;
+        }
+
+        .feature-number {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 4rem;
+            font-weight: 900;
+            color: rgba(10, 37, 64, 0.05);
+        }
+
+        /* ===== SERVICES ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-20px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .service-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .service-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to top, white, transparent);
+        }
+
+        .service-content {
+            padding: 50px;
+            position: relative;
+        }
+
+        .service-icon {
+            position: absolute;
+            top: -35px;
+            left: 50px;
+            width: 70px;
+            height: 70px;
+            background: var(--gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .service-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            padding-top: 10px;
+        }
+
+        .service-content p {
+            color: #64748B;
+            margin-bottom: 30px;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .service-features li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-features i {
+            color: var(--gold);
+        }
+
+        .service-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 30px;
+        }
+
+        /* ===== REVIEWS ===== */
+        .reviews {
+            background: var(--light);
+            position: relative;
+        }
+
+        .reviews-slider {
+            display: flex;
+            overflow-x: hidden;
+            gap: 40px;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+
+        .review-card {
+            flex: 0 0 450px;
+            background: white;
+            padding: 60px;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .review-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 8rem;
+            color: var(--gold);
+            opacity: 0.1;
+            font-family: serif;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .reviewer-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            font-weight: 700;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reviewer-avatar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-gold);
+            opacity: 0.3;
+        }
+
+        .reviewer-info h4 {
+            margin-bottom: 10px;
+        }
+
+        .reviewer-info p {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .review-rating {
+            color: var(--gold);
+            font-size: 24px;
+        }
+
+        .review-content {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: var(--dark);
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== STATS ===== */
+        .stats {
+            background: var(--gradient);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.08)"/></svg>');
+            background-size: cover;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 60px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-item h3 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            color: var(--gold);
+            position: relative;
+            display: inline-block;
+        }
+
+        .stat-item h3::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .stat-item p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-top: 30px;
+        }
+
+        /* ===== CTA ===== */
+        .cta {
+            background: linear-gradient(135deg, rgba(10, 37, 64, 0.95) 0%, rgba(0, 163, 176, 0.95) 100%), url('https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 30%, rgba(212, 175, 55, 0.2) 0%, transparent 50%);
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta h2 {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+        }
+
+        .cta p {
+            font-size: 1.4rem;
+            margin-bottom: 50px;
+            opacity: 0.9;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 60px;
+            margin-top: 60px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 25px;
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 100px 0 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,100 L100,100 L100,0 Z" fill="rgba(212, 175, 55, 0.05)"/></svg>');
+            background-size: cover;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 60px;
+            margin-bottom: 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-logo .logo-icon {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-logo p {
+            opacity: 0.8;
+            margin-bottom: 40px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: white;
+            position: relative;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 18px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+            transform: translateX(10px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 40px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== MODALS ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 30px;
+            width: 100%;
+            max-width: 600px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.5);
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .modal-header {
+            background: var(--gradient);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .modal-header h3 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .modal-body {
+            padding: 60px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .form-group {
+            margin-bottom: 35px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 20px 25px;
+            border: 2px solid #E2E8F0;
+            border-radius: 15px;
+            font-size: 16px;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 4px rgba(0, 163, 176, 0.2);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 22px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .submit-btn:hover {
+            background: #e55a2b;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        /* ===== CALL MODAL ===== */
+        .call-modal-content {
+            background: white;
+            border-radius: 30px;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .call-header {
+            background: var(--gradient);
+            color: white;
+            padding: 70px 40px;
+        }
+
+        .call-icon {
+            width: 120px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 40px;
+            font-size: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .call-icon::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-gold);
+            opacity: 0.3;
+        }
+
+        .call-header h3 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .call-body {
+            padding: 60px;
+        }
+
+        .call-btn {
+            background: var(--accent);
+            color: white;
+            padding: 30px 50px;
+            border-radius: 50px;
+            font-size: 2rem;
+            font-weight: 800;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 20px;
+            transition: var(--transition);
+            box-shadow: 0 25px 50px rgba(255, 107, 53, 0.4);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .call-btn:hover {
+            background: #e55a2b;
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 35px 70px rgba(255, 107, 53, 0.6);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 0 30px;
+            }
+            
+            .hero h1 {
+                font-size: 4rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 992px) {
+            section {
+                padding: 100px 0;
+            }
+            
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 60px 40px;
+                box-shadow: var(--shadow);
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .review-card {
+                flex: 0 0 380px;
+                padding: 50px 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 25px;
+            }
+            
+            .hero {
+                padding: 180px 0 120px;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .btn {
+                padding: 20px 35px;
+                font-size: 16px;
+            }
+            
+            .feature-card,
+            .service-content,
+            .review-card {
+                padding: 40px 30px;
+            }
+            
+            .modal-body {
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader"></div>
+        <div style="margin-top: 30px; color: white; font-size: 1.2rem; font-weight: 600; letter-spacing: 2px;">PATTERSON PLUMBING</div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-wrench"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Patterson Plumbing</h1>
+                    <span>Since 1985</span>
+                </div>
+            </a>
+            
+            <div class="nav-menu" id="navMenu">
+                <a href="#features" class="nav-link">Why Us</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#reviews" class="nav-link">Reviews</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="#" class="nav-cta" id="headerContactBtn">
+                    <i class="fas fa-phone-alt"></i> Contact Now
+                </a>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badges">
+                    <div class="badge">
+                        <i class="fas fa-star"></i> 4.7★ Elite Rating
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-award"></i> Master Plumbers
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-clock"></i> 24/7 Emergency
+                    </div>
+                </div>
+                
+                <h1>Excellence in Plumbing <span>Since 1985</span></h1>
+                <p>Three generations of master craftsmanship. Experience premium plumbing solutions with unmatched integrity, reliability, and customer care.</p>
+                
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" id="heroContactBtn">
+                        <i class="fas fa-calendar-check"></i> Schedule Service
+                    </button>
+                    <button class="btn btn-secondary" id="heroCallBtn">
+                        <i class="fas fa-phone-alt"></i> Emergency Call Now
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-floating">
+            <i class="fas fa-chevron-down fa-2x" style="color: white; opacity: 0.8;"></i>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose Patterson Plumbing</h2>
+                <p>Experience the difference with three generations of excellence</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-number">01</div>
+                    <div class="feature-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>35+ Years Experience</h3>
+                    <p>Three generations of plumbing mastery serving Texas City since 1985 with unparalleled expertise.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-number">02</div>
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Licensed & Insured</h3>
+                    <p>Fully licensed, bonded, and insured with master plumber certification for complete peace of mind.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-number">03</div>
+                    <div class="feature-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <h3>Transparent Pricing</h3>
+                    <p>No hidden fees, upfront quotes, and fair pricing with detailed breakdowns before work begins.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-number">04</div>
+                    <div class="feature-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3>Premium Quality</h3>
+                    <p>We use only premium materials and follow industry best practices for lasting, reliable solutions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Premium Plumbing Services</h2>
+                <p>Comprehensive solutions with master craftsmanship</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1621967299229-c6e7085b9b73?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')"></div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>Backflow Inspection & Testing</h3>
+                        <p>Professional annual backflow testing and certification to meet Texas City requirements.</p>
+                        
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Annual Certification</li>
+                            <li><i class="fas fa-check"></i> City Compliance</li>
+                            <li><i class="fas fa-check"></i> Detailed Reports</li>
+                        </ul>
+                        
+                        <div class="service-price">Starting from $199</div>
+                        <button class="btn btn-primary service-book">Book Service</button>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1611915387288-fd8d2f5f928b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')"></div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <h3>Water Heater Installation</h3>
+                        <p>Professional installation of tankless and traditional water heaters with premium components.</p>
+                        
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Tankless & Traditional</li>
+                            <li><i class="fas fa-check"></i> Safety Compliance</li>
+                            <li><i class="fas fa-check"></i> Extended Warranty</li>
+                        </ul>
+                        
+                        <div class="service-price">Starting from $899</div>
+                        <button class="btn btn-primary service-book">Book Service</button>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')"></div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>Emergency Leak Detection</h3>
+                        <p>24/7 emergency leak detection and repair with advanced non-invasive technology.</p>
+                        
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> 24/7 Emergency</li>
+                            <li><i class="fas fa-check"></i> Advanced Technology</li>
+                            <li><i class="fas fa-check"></i> Same-Day Service</li>
+                        </ul>
+                        
+                        <div class="service-price">Emergency Rates Apply</div>
+                        <button class="btn btn-primary service-book">Book Service</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <div class="section-title">
+                <h2>Elite Customer Reviews</h2>
+                <p>4.7★ rating from satisfied Texas City customers</p>
+            </div>
+            
+            <div class="reviews-slider">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">LC</div>
+                            <div class="reviewer-info">
+                                <h4>Lindsey Crockom</h4>
+                                <p>Local Guide • 2 Years</p>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        Great company, quick to complete job and easy to work with. We use Patterson every year for our backflow inspection required by the city. Consistent excellence year after year.
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">CV</div>
+                            <div class="reviewer-info">
+                                <h4>Dr. Charles Vallier</h4>
+                                <p>8 Months Ago</p>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        Outstanding company, Outstanding Customer Service, Very Reliable, and Honest! Exceptional professionalism and integrity that's hard to find in today's market.
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">HT</div>
+                            <div class="reviewer-info">
+                                <h4>Herbie Toal</h4>
+                                <p>6 Years Ago</p>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        Excellent customer service!!! Very knowledgeable staff who is willing to help. They also helped my mother who was also very happy!! Goes above and beyond for customers.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>35+</h3>
+                    <p>Years of Excellence</p>
+                </div>
+                <div class="stat-item">
+                    <h3>4.7★</h3>
+                    <p>Average Rating</p>
+                </div>
+                <div class="stat-item">
+                    <h3>2,500+</h3>
+                    <p>Happy Customers</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24/7</h3>
+                    <p>Emergency Service</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Experience Elite Plumbing Service</h2>
+                <p>Join thousands of satisfied customers who trust Patterson Plumbing for their most important plumbing needs. Contact us today for master craftsmanship.</p>
+                
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" id="ctaContactBtn">
+                        <i class="fas fa-calendar-check"></i> Schedule Service
+                    </button>
+                    <button class="btn btn-secondary" id="ctaCallBtn">
+                        <i class="fas fa-phone-volume"></i> Emergency Call Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Our Team</h2>
+                <p>Get in touch with our elite plumbing experts</p>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Service Area</h4>
+                            <p>Serving Texas City and surrounding areas with premium plumbing solutions</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Business Hours</h4>
+                            <p>Monday - Friday: 8am - 5pm<br>Saturday: 9am - 2pm<br>24/7 Emergency Service</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Emergency Contact</h4>
+                            <p>For immediate assistance, please use our emergency call service</p>
+                            <button class="btn btn-primary" id="contactCallBtn" style="margin-top: 15px;">
+                                <i class="fas fa-phone-alt"></i> Emergency Call Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="John Smith" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="(409) 945-6481" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="john@example.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service">Service Needed</label>
+                            <select id="service" class="form-control" required>
+                                <option value="">Select Service</option>
+                                <option value="backflow">Backflow Inspection</option>
+                                <option value="water-heater">Water Heater</option>
+                                <option value="leak">Leak Detection</option>
+                                <option value="toilet">Toilet Repair</option>
+                                <option value="emergency">Emergency Service</option>
+                                <option value="other">Other Plumbing Issue</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Service Details</label>
+                            <textarea id="message" class="form-control" rows="5" placeholder="Please describe your plumbing issue..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Submit Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-wrench"></i>
+                    </div>
+                    <h2>Patterson Plumbing</h2>
+                    <p>Three generations of plumbing excellence with master craftsmanship, integrity, and unparalleled customer care since 1985.</p>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-google"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-yelp"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Backflow Inspection</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Water Heater Services</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Leak Detection & Repair</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Emergency Plumbing</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Toilet Repair & Installation</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#features"><i class="fas fa-chevron-right"></i> Why Choose Us</a></li>
+                        <li><a href="#reviews"><i class="fas fa-chevron-right"></i> Customer Reviews</a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Service Areas</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" id="footerCallBtn"><i class="fas fa-phone-alt"></i> Call Now</a></li>
+                        <li><a href="#" id="footerContactBtn"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Texas City, TX</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> 24/7 Emergency</a></li>
+                        <li><a href="#"><i class="fas fa-calendar"></i> Mon-Fri: 8am-5pm</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Patterson Plumbing Inc. All rights reserved. | Licensed, Bonded & Insured | Master Plumber License #MP78910 | Since 1985</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div class="modal" id="contactModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close-modal">&times;</span>
+                <h3>Schedule Elite Service</h3>
+                <p>Complete the form below and our master plumbing team will contact you within 30 minutes</p>
+            </div>
+            
+            <div class="modal-body">
+                <form id="modalContactForm">
+                    <div class="form-group">
+                        <label for="modalName">Full Name</label>
+                        <input type="text" id="modalName" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="modalPhone">Phone Number</label>
+                        <input type="tel" id="modalPhone" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="modalEmail">Email Address</label>
+                        <input type="email" id="modalEmail" class="form-control">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="modalService">Service Needed</label>
+                        <select id="modalService" class="form-control" required>
+                            <option value="">Select Service</option>
+                            <option value="backflow">Backflow Inspection</option>
+                            <option value="water-heater">Water Heater</option>
+                            <option value="leak">Leak Detection</option>
+                            <option value="toilet">Toilet Repair</option>
+                            <option value="emergency">Emergency Service</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="modalMessage">Service Details</label>
+                        <textarea id="modalMessage" class="form-control" rows="4" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Submit Request
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call Modal -->
+    <div class="modal" id="callModal">
+        <div class="call-modal-content">
+            <div class="call-header">
+                <span class="close-modal">&times;</span>
+                <div class="call-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <h3>Call Patterson Plumbing</h3>
+                <p>Connect directly with our master plumbing team</p>
+            </div>
+            
+            <div class="call-body">
+                <a href="#" class="call-btn" id="callLink">
+                    <i class="fas fa-phone-alt"></i> Call Now
+                </a>
+                <p>Our team answers calls 24/7 for emergency plumbing situations</p>
+                <p style="color: var(--gray); font-size: 0.9rem; margin-top: 30px;">For non-emergency inquiries, please use our contact form</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== PRELOADER =====
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                preloader.style.visibility = 'hidden';
+            }, 1500);
+        });
+
+        // ===== HEADER SCROLL EFFECT =====
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // ===== MOBILE MENU =====
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // ===== MODAL FUNCTIONALITY =====
+        const contactModal = document.getElementById('contactModal');
+        const callModal = document.getElementById('callModal');
+        const closeModalButtons = document.querySelectorAll('.close-modal');
+        
+        // Contact modal buttons
+        const contactButtons = [
+            document.getElementById('headerContactBtn'),
+            document.getElementById('heroContactBtn'),
+            document.getElementById('ctaContactBtn'),
+            document.getElementById('footerContactBtn'),
+            document.getElementById('contactCallBtn')
+        ];
+        
+        // Service booking buttons
+        document.querySelectorAll('.service-book').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                contactModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        // Call modal buttons
+        const callButtons = [
+            document.getElementById('heroCallBtn'),
+            document.getElementById('ctaCallBtn'),
+            document.getElementById('footerCallBtn')
+        ];
+        
+        // Open contact modal
+        contactButtons.forEach(btn => {
+            if (btn) {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    contactModal.style.display = 'flex';
+                    document.body.style.overflow = 'hidden';
+                });
+            }
+        });
+        
+        // Open call modal
+        callButtons.forEach(btn => {
+            if (btn) {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    callModal.style.display = 'flex';
+                    document.body.style.overflow = 'hidden';
+                });
+            }
+        });
+        
+        // Close modals
+        closeModalButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                contactModal.style.display = 'none';
+                callModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === contactModal || e.target === callModal) {
+                contactModal.style.display = 'none';
+                callModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // ===== PHONE NUMBER PROTECTION =====
+        const callLink = document.getElementById('callLink');
+        const phoneParts = ['+1', '409', '945', '6481'];
+        const phoneNumber = phoneParts.join('');
+        
+        // Set phone link when call modal opens
+        callButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                callLink.href = 'tel:' + phoneNumber;
+            });
+        });
+        
+        // ===== FORM SUBMISSIONS =====
+        const contactForm = document.getElementById('contactForm');
+        const modalContactForm = document.getElementById('modalContactForm');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                service: document.getElementById('service').value,
+                message: document.getElementById('message').value
+            };
+            
+            // In real app, send to server
+            console.log('Contact form submitted:', formData);
+            
+            // Show success
+            alert('Thank you! Our elite plumbing team will contact you within 30 minutes.');
+            contactForm.reset();
+        });
+        
+        modalContactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('modalName').value,
+                phone: document.getElementById('modalPhone').value,
+                email: document.getElementById('modalEmail').value,
+                service: document.getElementById('modalService').value,
+                message: document.getElementById('modalMessage').value
+            };
+            
+            console.log('Modal form submitted:', formData);
+            alert('Thank you! We will contact you within 30 minutes during business hours.');
+            contactModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            modalContactForm.reset();
+        });
+        
+        // ===== REVIEWS SLIDER =====
+        const reviewsSlider = document.querySelector('.reviews-slider');
+        if (reviewsSlider) {
+            let scrollAmount = 0;
+            const slideWidth = 490;
+            const slideCount = 3;
+            
+            // Auto scroll
+            setInterval(() => {
+                scrollAmount += slideWidth;
+                if (scrollAmount >= slideWidth * slideCount) {
+                    scrollAmount = 0;
+                    reviewsSlider.scrollLeft = 0;
+                }
+                reviewsSlider.scrollTo({
+                    left: scrollAmount,
+                    behavior: 'smooth'
+                });
+            }, 5000);
+        }
+        
+        // ===== SMOOTH SCROLLING =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ===== ANIMATE ON SCROLL =====
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideIn 0.8s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all cards
+        document.querySelectorAll('.feature-card, .service-card, .review-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
